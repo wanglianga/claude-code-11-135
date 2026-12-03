@@ -1,0 +1,11 @@
+services:
+  asm-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: asm-studio:latest
+    container_name: asm-studio
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # 纯前端静态应用，无需数据库/Redis；IndexedDB 数据保存在浏览器本地
